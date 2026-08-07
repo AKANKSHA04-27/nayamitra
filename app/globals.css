@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-fraunces: "Fraunces", serif;
+  --font-manrope: "Manrope", sans-serif;
+  --font-telugu: "Noto Sans Telugu", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-parchment text-ink font-body antialiased transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-night text-parchment;
+  }
+
+  ::selection {
+    @apply bg-marigold/40 text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.marigold.DEFAULT");
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  [lang="te"], .telugu {
+    font-family: var(--font-telugu);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Signature motif: a stitched thread rule, evoking bound palm-leaf (tāḷapatra) legal
+     records — used as the recurring section divider instead of a generic gradient blur. */
+  .stitch-divider {
+    @apply relative h-px w-full text-ink/15 dark:text-parchment/15;
+    background-image: repeating-linear-gradient(
+      90deg,
+      currentColor 0 6px,
+      transparent 6px 14px
+    );
+  }
+
+  /* Signature motif: an official wax-seal roundel, used to mark verified/official
+     content blocks (government service cards, report headers). */
+  .seal-mark {
+    @apply relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full
+      bg-seal text-parchment shadow-seal;
+    background-image: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.25), transparent 55%);
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-ink/10 bg-white/80 shadow-soft backdrop-blur-sm
+      dark:border-parchment/10 dark:bg-night-card/80;
+  }
+
+  .glass {
+    @apply border border-white/40 bg-white/60 backdrop-blur-xl
+      dark:border-white/10 dark:bg-white/5;
+  }
+
+  .btn-shimmer {
+    background-size: 200% 100%;
+    background-image: linear-gradient(
+      110deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 60%
+    );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
